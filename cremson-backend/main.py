@@ -123,6 +123,7 @@ app.include_router(whatsapp_campaigns_router.router, prefix="/api/admin/whatsapp
 from routers import question_paper_generator as paper_generator_router
 
 app.include_router(paper_generator_router.router, prefix="/api/paper-builder", tags=["Question Paper Generator"])
+app.include_router(upload_router.router, prefix="/api/upload", tags=["Upload"])
 
 
 
