@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../context/AppContext";
 import CPLogo from "./CPLogo";
-import { X, ChevronDown, Search, User, LogOut, Package, MapPin, BookOpen, GraduationCap, Home, ShoppingBag, BookMarked, Newspaper, PhoneCall, ClipboardList } from "lucide-react";
+import { X, ChevronDown, Search, User, LogOut, Package, MapPin, BookOpen, GraduationCap, Home, ShoppingBag, BookMarked, Newspaper, PhoneCall, ClipboardList, FlaskConical } from "lucide-react";
 import { getApiBaseUrl } from "../lib/api/axios";
 import { navigateToUrl } from "../lib/utils/navigation";
 
@@ -221,6 +221,18 @@ export default function MobileMenuDrawer() {
               </div>
             )}
           </div>
+
+          {/* Test Builder (teacher only) */}
+          {isTeacher && (
+            <div className="py-3">
+              <button
+                onClick={() => handleLinkClick("/teacher/test-builder")}
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-gray-800 hover:bg-red-50 hover:text-red-600 transition-all text-left"
+              >
+                <FlaskConical className="w-4 h-4 text-red-500" /> Test Builder
+              </button>
+            </div>
+          )}
 
           {/* Teaching Resources Accordion */}
           {isTeacher && (

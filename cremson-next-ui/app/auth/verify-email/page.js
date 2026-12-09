@@ -112,7 +112,7 @@ function VerifyEmailContent() {
     setError("");
     try {
       await resendOTP({ email });
-      setSuccess("New OTP sent to your WhatsApp!");
+      setSuccess("New OTP sent to your WhatsApp and email!");
       setCountdown(60);
       setOtp(["", "", "", "", "", ""]);
       inputs.current[0]?.focus();
@@ -138,9 +138,10 @@ function VerifyEmailContent() {
             </svg>
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Check WhatsApp</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">Check WhatsApp or Email</h1>
           <p className="text-sm text-gray-500 mb-1">We sent a 6-digit code to</p>
-          <p className="text-sm font-semibold text-gray-800 mb-6 break-all">{phone || email}</p>
+          <p className="text-sm font-semibold text-gray-800 mb-2 break-all">{phone || email}</p>
+          <p className="text-xs text-gray-400 mb-6">Didn&apos;t get it on WhatsApp? Check your email inbox too.</p>
 
           {error && (
             <div className="mb-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 text-left">

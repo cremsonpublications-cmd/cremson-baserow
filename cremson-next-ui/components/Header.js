@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useApp } from "../context/AppContext";
 import CPLogo from "./CPLogo";
 import Link from "next/link";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Search, X, FlaskConical } from "lucide-react";
 import { getApiBaseUrl } from "../lib/api/axios";
 import { navigateToUrl } from "../lib/utils/navigation";
 
@@ -322,8 +322,24 @@ export default function Header() {
                             </li>
 
                             {mounted && isTeacher && (
-                              <li 
-                                className="relative group/mega" 
+                              <li key="test-builder-item">
+                                <Link
+                                  href="/teacher/test-builder"
+                                  className={`group inline-flex h-9 w-max items-center justify-center rounded-md bg-background py-2 text-sm focus:outline-none disabled:pointer-events-none disabled:opacity-50 font-[500] px-3 transition-colors duration-300 gap-1.5 ${
+                                    pathname === "/teacher/test-builder"
+                                      ? "text-red-500 hover:text-red-500"
+                                      : "text-black hover:text-gray-600"
+                                  }`}
+                                >
+                                  <FlaskConical className="w-4 h-4" />
+                                  <span>Test Builder</span>
+                                </Link>
+                              </li>
+                            )}
+
+                            {mounted && isTeacher && (
+                              <li
+                                className="relative group/mega"
                                 key="teaching-resources-item"
                                 onMouseLeave={() => {
                                   setActiveTRL1(null);

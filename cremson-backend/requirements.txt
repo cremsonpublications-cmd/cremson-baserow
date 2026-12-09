@@ -9,4 +9,5 @@ aiosmtplib
 email-validator
 python-multipart
 pypdf
+resend
 

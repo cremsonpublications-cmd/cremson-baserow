@@ -29,7 +29,7 @@ from db.auth import (
 )
 from services.baserow import BaserowClient
 from config import TABLE_IDS
-from services.email import send_verification_email
+from services.email import send_verification_email, send_resend_otp_email
 
 router = APIRouter()
 
@@ -121,6 +121,13 @@ async def send_otp_to_user(email: str, name: str, phone: str, otp: str):
             print(f"WhatsApp OTP sent successfully to {phone}")
         except Exception as e:
             print(f"Warning: Failed to send WhatsApp OTP to {phone}: {e}")
+
+    # 2. Send via email (Resend) as fallback — fires alongside WhatsApp
+    try:
+        await send_resend_otp_email(email, name, otp)
+        print(f"Resend email OTP sent successfully to {email}")
+    except Exception as e:
+        print(f"Warning: Failed to send Resend email OTP to {email}: {e}")
 
 
 def make_token(user: dict) -> str:
